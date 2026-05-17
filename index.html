@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Neha Das — Political Science | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Jost:wght@200;300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink:       #0a0806;
+  --paper:     #f7f2eb;
+  --cream:     #ede6d8;
+  --warm:      #d9ceba;
+  --rust:      #c0442a;
+  --rust2:     #e05a3a;
+  --gold:      #b8922a;
+  --gold2:     #d4aa4a;
+  --sage:      #4a6741;
+  --text:      #1a1208;
+  --text2:     #5a4530;
+  --border:    rgba(180,140,80,0.22);
+  --card:      rgba(255,252,246,0.85);
+  --shadow:    0 8px 48px rgba(80,40,10,0.12);
+  --shadow2:   0 24px 72px rgba(80,40,10,0.18);
+  --r:         0.4s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] {
+  --ink:       #f5ede0;
+  --paper:     #0c0904;
+  --cream:     #130f08;
+  --warm:      #1e1710;
+  --rust:      #e05a3a;
+  --rust2:     #f07050;
+  --gold:      #c8a040;
+  --gold2:     #e0c060;
+  --sage:      #6a9060;
+  --text:      #f0e8d8;
+  --text2:     #a08060;
+  --border:    rgba(180,140,80,0.15);
+  --card:      rgba(20,15,8,0.88);
+  --shadow:    0 8px 48px rgba(0,0,0,0.5);
+  --shadow2:   0 24px 72px rgba(0,0,0,0.65);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Jost',sans-serif;
+  background:var(--paper);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:background var(--r),color var(--r);
+  cursor:none;
+}
+::selection{background:var(--rust);color:#fff;}
+a{color:inherit;text-decoration:none;}
+img{display:block;max-width:100%;}
+
+/* CUSTOM CURSOR */
+.cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--rust);border-radius:50%;
+  pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);
+  transition:width 0.2s,height 0.2s,background 0.2s;
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1.5px solid var(--rust);border-radius:50%;
+  pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:all 0.12s;
+  opacity:0.6;
+}
+body:has(a:hover) .cursor, body:has(button:hover) .cursor{width:20px;height:20px;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--cream);}
+::-webkit-scrollbar-thumb{background:var(--rust);border-radius:99px;}
+
+/* NOISE */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9990;
+}
+
+/* ========== NAV ========== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1.5rem,5vw,4rem);
+  height:72px;
+  background:rgba(12,9,4,0.85);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  transition:all var(--r);
+}
+[data-theme="light"] nav{background:rgba(247,242,235,0.88);}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;font-weight:900;
+  letter-spacing:-0.02em;
+  background:linear-gradient(135deg,var(--rust),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  font-size:0.8rem;font-weight:500;letter-spacing:0.12em;
+  color:var(--text2);text-transform:uppercase;
+  position:relative;padding-bottom:3px;
+  transition:color var(--r);
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1px;background:var(--rust);
+  transition:width var(--r);
+}
+.nav-links a:hover{color:var(--rust);}
+.nav-links a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.theme-btn{
+  background:none;border:1px solid var(--border);
+  border-radius:99px;padding:0.38rem 1rem;
+  font-size:0.78rem;letter-spacing:0.06em;
+  color:var(--text2);cursor:none;
+  font-family:'Jost',sans-serif;
+  transition:all var(--r);
+}
+.theme-btn:hover{border-color:var(--rust);color:var(--rust);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:4px;}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--text);border-radius:99px;transition:all var(--r);}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mobile-nav{
+  display:none;position:fixed;
+  top:72px;left:0;right:0;
+  background:rgba(12,9,4,0.96);
+  backdrop-filter:blur(24px);
+  padding:2rem;border-bottom:1px solid var(--border);
+  z-index:999;flex-direction:column;gap:1.5rem;
+}
+[data-theme="light"] .mobile-nav{background:rgba(247,242,235,0.97);}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{font-size:1.1rem;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;color:var(--text2);transition:color var(--r);}
+.mobile-nav a:hover{color:var(--rust);}
+
+/* ========== HERO ========== */
+#hero{
+  min-height:100vh;
+  display:grid;
+  position:relative;overflow:hidden;
+  padding-top:72px;
+}
+/* Architectural grid lines background */
+.hero-grid{
+  position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size:80px 80px;
+  opacity:0.4;
+}
+.hero-glow{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(ellipse 60% 50% at 65% 40%, rgba(192,68,42,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 20% 70%, rgba(184,146,42,0.08) 0%, transparent 50%);
+}
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 420px;
+  gap:0;align-items:stretch;
+  min-height:calc(100vh - 72px);
+  max-width:1200px;width:100%;
+  margin:0 auto;
+  padding:0 clamp(1.5rem,5vw,4rem);
+}
+.hero-left{
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding:5rem 3rem 5rem 0;
+  border-right:1px solid var(--border);
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-family:'DM Mono',monospace;
+  font-size:0.72rem;letter-spacing:0.2em;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp 0.6s 0.2s forwards;
+}
+.hero-tag::before{content:'';width:40px;height:1px;background:var(--gold);}
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.8rem,8vw,7rem);
+  font-weight:900;line-height:0.9;
+  letter-spacing:-0.04em;
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp 0.7s 0.35s forwards;
+}
+.hero-name .line1{display:block;color:var(--text);}
+.hero-name .line2{
+  display:block;
+  font-style:italic;
+  background:linear-gradient(135deg,var(--rust),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-subtitle{
+  font-size:clamp(0.9rem,1.6vw,1.05rem);
+  color:var(--text2);font-weight:300;
+  letter-spacing:0.01em;line-height:1.8;
+  margin-bottom:2.5rem;
+  opacity:0;animation:fadeUp 0.7s 0.5s forwards;
+}
+.hero-subtitle span{
+  font-family:'DM Mono',monospace;
+  font-size:0.88em;color:var(--rust);
+}
+#typed-cursor{
+  display:inline-block;width:2px;height:0.85em;
+  background:var(--rust);margin-left:2px;
+  animation:blink 0.8s step-end infinite;
+  vertical-align:middle;
+}
+.hero-meta{
+  display:flex;flex-direction:column;gap:0.8rem;
+  margin-bottom:2.8rem;
+  opacity:0;animation:fadeUp 0.7s 0.65s forwards;
+}
+.meta-row{
+  display:flex;align-items:center;gap:0.8rem;
+  font-size:0.85rem;color:var(--text2);
+}
+.meta-row .dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--rust);flex-shrink:0;
+}
+.meta-row strong{color:var(--text);font-weight:500;}
+.hero-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 0.7s 0.8s forwards;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  padding:0.85rem 2rem;border-radius:4px;
+  font-size:0.82rem;font-weight:500;cursor:none;
+  border:none;transition:all var(--r);
+  letter-spacing:0.08em;text-transform:uppercase;
+  font-family:'Jost',sans-serif;
+}
+.btn-primary{
+  background:var(--rust);color:#fff;
+  box-shadow:0 4px 24px rgba(192,68,42,0.35);
+}
+.btn-primary:hover{
+  background:var(--rust2);
+  transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(192,68,42,0.5);
+}
+.btn-ghost{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--text2);
+}
+.btn-ghost:hover{border-color:var(--rust);color:var(--rust);transform:translateY(-2px);}
+
+/* HERO RIGHT — PHOTO */
+.hero-right{
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:5rem 0 5rem 3rem;
+  position:relative;
+  opacity:0;animation:fadeIn 0.9s 0.4s forwards;
+}
+.photo-wrap{
+  position:relative;
+  width:100%;max-width:320px;
+}
+.photo-main{
+  width:100%;
+  aspect-ratio:3/4;
+  border-radius:2px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:var(--shadow2);
+}
+.photo-main img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  display:block;
+  filter:sepia(8%) contrast(1.05);
+  transition:filter 0.5s;
+}
+.photo-main:hover img{filter:sepia(0%) contrast(1.08);}
+/* Corner accent */
+.photo-main::before{
+  content:'';
+  position:absolute;top:-8px;left:-8px;
+  width:60px;height:60px;
+  border-top:2px solid var(--gold);
+  border-left:2px solid var(--gold);
+  z-index:2;
+}
+.photo-main::after{
+  content:'';
+  position:absolute;bottom:-8px;right:-8px;
+  width:60px;height:60px;
+  border-bottom:2px solid var(--rust);
+  border-right:2px solid var(--rust);
+  z-index:2;
+}
+/* Floating info cards */
+.photo-card{
+  position:absolute;
+  background:var(--card);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:0.8rem 1.1rem;
+  box-shadow:var(--shadow);
+}
+.photo-card-tl{
+  top:-20px;right:-30px;
+  text-align:center;min-width:110px;
+}
+.photo-card-br{
+  bottom:30px;left:-30px;
+  display:flex;align-items:center;gap:0.6rem;
+}
+.pc-num{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:900;
+  color:var(--rust);line-height:1;
+}
+.pc-lbl{font-size:0.68rem;color:var(--text2);letter-spacing:0.06em;margin-top:0.15rem;line-height:1.3;}
+.pc-icon{font-size:1.4rem;}
+.pc-text{font-size:0.78rem;color:var(--text2);line-height:1.4;}
+.pc-text strong{color:var(--text);display:block;font-size:0.88rem;}
+/* Status pill */
+.status-pill{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(74,103,65,0.15);
+  border:1px solid rgba(74,103,65,0.3);
+  border-radius:99px;padding:0.35rem 0.9rem;
+  font-size:0.72rem;font-weight:500;
+  color:var(--sage);letter-spacing:0.06em;
+  margin-top:1.8rem;
+}
+.status-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--sage);
+  box-shadow:0 0 0 0 rgba(74,103,65,0.5);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(74,103,65,0.5);}
+  70%{box-shadow:0 0 0 6px rgba(74,103,65,0);}
+  100%{box-shadow:0 0 0 0 rgba(74,103,65,0);}
+}
+.photo-wrap{animation:float 6s ease-in-out infinite;}
+
+/* SCROLL INDICATOR */
+.scroll-hint{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;
+  color:var(--text2);text-transform:uppercase;
+  opacity:0;animation:fadeIn 1s 1.5s forwards;
+  z-index:2;
+}
+.scroll-line{
+  width:1px;height:50px;
+  background:linear-gradient(to bottom,var(--rust),transparent);
+  animation:scrollDown 1.5s ease-in-out infinite;
+}
+@keyframes scrollDown{
+  0%{transform:scaleY(0);transform-origin:top;}
+  50%{transform:scaleY(1);transform-origin:top;}
+  51%{transform:scaleY(1);transform-origin:bottom;}
+  100%{transform:scaleY(0);transform-origin:bottom;}
+}
+
+/* ========== SECTION BASE ========== */
+section{padding:clamp(5rem,9vw,8rem) clamp(1.5rem,5vw,4rem);}
+.container{max-width:1200px;margin:0 auto;}
+.sec-eyebrow{
+  font-family:'DM Mono',monospace;
+  font-size:0.7rem;letter-spacing:0.24em;
+  color:var(--rust);text-transform:uppercase;
+  display:flex;align-items:center;gap:0.8rem;
+  margin-bottom:0.6rem;
+}
+.sec-eyebrow::before{content:'//';opacity:0.5;}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,4vw,3.5rem);
+  font-weight:900;line-height:1.1;
+  margin-bottom:1rem;
+}
+.sec-title em{font-style:italic;color:var(--rust);}
+.rule{
+  display:flex;align-items:center;gap:1.2rem;
+  margin:1.6rem 0 3rem;
+}
+.rule-line{flex:1;height:1px;background:var(--border);}
+.rule-mark{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;color:var(--gold);opacity:0.6;
+}
+
+/* ========== ABOUT ========== */
+#about{background:var(--cream);}
+.about-layout{
+  display:grid;grid-template-columns:1.1fr 1fr;
+  gap:5rem;align-items:start;
+}
+.about-body p{
+  color:var(--text2);font-size:1rem;
+  line-height:1.9;margin-bottom:1.1rem;
+}
+.about-body p strong{color:var(--text);font-weight:600;}
+.about-body p em{color:var(--rust);font-style:italic;}
+
+/* Timeline / education block */
+.education-block{
+  margin-top:2.5rem;
+  border-left:2px solid var(--border);
+  padding-left:1.8rem;
+  display:flex;flex-direction:column;gap:1.8rem;
+}
+.edu-item{position:relative;}
+.edu-item::before{
+  content:'';
+  position:absolute;left:-2.2rem;top:0.35rem;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--rust);
+  border:2px solid var(--paper);
+  box-shadow:0 0 0 2px var(--rust);
+}
+.edu-year{
+  font-family:'DM Mono',monospace;
+  font-size:0.7rem;letter-spacing:0.12em;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:0.2rem;
+}
+.edu-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem;font-weight:700;
+  margin-bottom:0.15rem;
+}
+.edu-place{font-size:0.85rem;color:var(--text2);}
+
+/* Right column — traits */
+.traits{display:flex;flex-direction:column;gap:1rem;}
+.trait{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:1.4rem 1.6rem;
+  display:flex;gap:1.2rem;align-items:flex-start;
+  transition:all var(--r);box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.trait::before{
+  content:'';
+  position:absolute;left:0;top:0;bottom:0;
+  width:3px;
+  background:linear-gradient(to bottom,var(--rust),var(--gold));
+  transform:scaleY(0);transform-origin:bottom;
+  transition:transform var(--r);
+}
+.trait:hover::before{transform:scaleY(1);}
+.trait:hover{transform:translateX(6px);box-shadow:var(--shadow2);}
+.trait-icon{
+  width:44px;height:44px;border-radius:8px;
+  background:linear-gradient(135deg,var(--rust),var(--gold2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+  box-shadow:0 4px 16px rgba(192,68,42,0.25);
+}
+.trait-body h4{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;margin-bottom:0.25rem;
+}
+.trait-body p{font-size:0.85rem;color:var(--text2);line-height:1.65;}
+
+/* ========== SKILLS ========== */
+#skills{background:var(--paper);}
+.skills-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:start;
+}
+.skill-group-title{
+  font-family:'DM Mono',monospace;
+  font-size:0.72rem;letter-spacing:0.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.5rem;
+}
+.skill-list{display:flex;flex-direction:column;gap:1.4rem;}
+.skill-item{}
+.skill-header{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-bottom:0.5rem;
+}
+.skill-name-txt{
+  font-family:'Playfair Display',serif;
+  font-size:0.95rem;font-weight:700;
+}
+.skill-pct{
+  font-family:'DM Mono',monospace;
+  font-size:0.72rem;color:var(--rust);
+}
+.skill-track{
+  height:3px;background:var(--border);
+  border-radius:99px;overflow:hidden;
+}
+.skill-fill{
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--rust),var(--gold2));
+  width:0;transition:width 1.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* Soft skills pills */
+.soft-skills{
+  display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.5rem;
+}
+.soft-pill{
+  font-size:0.8rem;font-weight:400;
+  padding:0.45rem 1rem;border-radius:99px;
+  border:1px solid var(--border);
+  color:var(--text2);letter-spacing:0.03em;
+  transition:all var(--r);
+}
+.soft-pill:hover{border-color:var(--rust);color:var(--rust);transform:translateY(-2px);}
+
+/* ========== PROJECTS ========== */
+#projects{background:var(--cream);}
+.projects-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:0.5rem;
+}
+.proj{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:6px;overflow:hidden;
+  transition:all var(--r);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+}
+.proj:hover{transform:translateY(-10px);box-shadow:var(--shadow2);}
+.proj-thumb{
+  height:190px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;position:relative;overflow:hidden;
+}
+.proj-thumb-1{background:linear-gradient(140deg,#2a3a5c,#4a6a9c,#1a2a4c);}
+.proj-thumb-2{background:linear-gradient(140deg,#3a2a1a,#c0442a,#7a2010);}
+.proj-thumb-3{background:linear-gradient(140deg,#1a3a2a,#2a6a4a,#0a2a1a);}
+.proj-thumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,0.3));
+}
+.proj-badge{
+  position:absolute;top:12px;right:12px;
+  background:rgba(0,0,0,0.4);color:#fff;
+  font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;
+  padding:0.28rem 0.7rem;border-radius:99px;z-index:1;
+  text-transform:uppercase;
+}
+.proj-badge.live{background:rgba(74,103,65,0.7);border:1px solid rgba(74,103,65,0.5);}
+.proj-badge.concept{background:rgba(184,146,42,0.5);border:1px solid rgba(184,146,42,0.4);}
+.proj-body{padding:1.5rem;flex:1;display:flex;flex-direction:column;}
+.proj-num{
+  font-family:'DM Mono',monospace;font-size:0.65rem;
+  letter-spacing:0.1em;color:var(--rust);margin-bottom:0.4rem;
+}
+.proj-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;font-weight:700;margin-bottom:0.6rem;
+}
+.proj-desc{
+  color:var(--text2);font-size:0.875rem;line-height:1.75;
+  margin-bottom:1.2rem;flex:1;
+}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.2rem;}
+.ptag{
+  font-family:'DM Mono',monospace;font-size:0.65rem;
+  padding:0.22rem 0.65rem;border-radius:2px;
+  background:var(--warm);color:var(--text2);
+  border:1px solid var(--border);
+  text-transform:uppercase;letter-spacing:0.06em;
+}
+.proj-link{
+  display:inline-flex;align-items:center;gap:0.45rem;
+  font-size:0.8rem;font-weight:500;color:var(--rust);
+  letter-spacing:0.06em;text-transform:uppercase;
+  transition:gap var(--r);
+}
+.proj-link:hover{gap:0.75rem;}
+
+/* ========== FUTURE PLANS ========== */
+#future{background:var(--paper);}
+.future-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:0.5rem;
+}
+.future-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:2rem 1.8rem;
+  transition:all var(--r);box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.future-card::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--rust),var(--gold));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform var(--r);
+}
+.future-card:hover::after{transform:scaleX(1);}
+.future-card:hover{transform:translateY(-6px);box-shadow:var(--shadow2);}
+.future-icon{
+  font-size:2.2rem;margin-bottom:1.2rem;
+}
+.future-yr{
+  font-family:'DM Mono',monospace;font-size:0.68rem;
+  letter-spacing:0.16em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:0.4rem;
+}
+.future-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;font-weight:700;margin-bottom:0.6rem;
+}
+.future-desc{font-size:0.85rem;color:var(--text2);line-height:1.7;}
+
+/* ========== CONTACT ========== */
+#contact{background:var(--cream);}
+.contact-layout{
+  display:grid;grid-template-columns:1fr 1.4fr;
+  gap:4rem;align-items:start;
+}
+.contact-left{}
+.contact-intro{
+  font-size:1rem;color:var(--text2);line-height:1.85;
+  margin-bottom:2rem;
+}
+.contact-items{display:flex;flex-direction:column;gap:1rem;}
+.ci{
+  display:flex;gap:1rem;align-items:center;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:6px;padding:1rem 1.3rem;
+  transition:all var(--r);box-shadow:var(--shadow);
+}
+.ci:hover{border-color:var(--rust);transform:translateX(5px);}
+.ci-icon{
+  width:40px;height:40px;border-radius:6px;
+  background:linear-gradient(135deg,var(--rust),var(--gold2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;color:#fff;
+}
+.ci-lbl{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:var(--text2);text-transform:uppercase;margin-bottom:0.12rem;}
+.ci-val{font-size:0.92rem;font-weight:500;}
+.ci-val a{color:var(--rust);transition:opacity var(--r);}
+.ci-val a:hover{opacity:0.7;}
+.form-wrap{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:6px;padding:2.2rem;box-shadow:var(--shadow);
+}
+.form-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;font-weight:700;margin-bottom:1.5rem;
+}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.fg{display:flex;flex-direction:column;gap:0.38rem;}
+.fg label{font-size:0.74rem;font-weight:500;letter-spacing:0.06em;color:var(--text2);text-transform:uppercase;}
+.fg input,.fg textarea{
+  background:var(--paper);border:1px solid var(--border);
+  border-radius:4px;padding:0.72rem 1rem;
+  font-family:'Jost',sans-serif;font-size:0.9rem;color:var(--text);
+  transition:border-color var(--r);outline:none;resize:vertical;
+}
+.fg input:focus,.fg textarea:focus{border-color:var(--rust);}
+.fg textarea{min-height:110px;}
+.fmb{margin-bottom:1rem;}
+.f-submit{width:100%;margin-top:0.5rem;justify-content:center;border-radius:4px;}
+.f-msg{
+  display:none;margin-top:0.75rem;padding:0.75rem 1rem;
+  border-radius:4px;font-size:0.85rem;text-align:center;
+}
+
+/* ========== FOOTER ========== */
+footer{
+  background:var(--ink);color:var(--paper);
+  padding:clamp(2.5rem,5vw,4rem) clamp(1.5rem,5vw,4rem);
+}
+[data-theme="light"] footer{background:#0c0904;}
+.foot-inner{max-width:1200px;margin:0 auto;}
+.foot-top{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:2rem;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  margin-bottom:2rem;
+}
+.foot-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-weight:900;
+  font-style:italic;
+  background:linear-gradient(135deg,var(--rust),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.foot-nav{display:flex;gap:2rem;list-style:none;}
+.foot-nav a{
+  font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);transition:color var(--r);
+}
+.foot-nav a:hover{color:var(--rust);}
+.foot-bottom{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.foot-copy{font-size:0.8rem;color:rgba(255,255,255,0.3);}
+.foot-copy span{color:var(--rust);}
+.socials{display:flex;gap:0.75rem;}
+.soc{
+  width:40px;height:40px;border-radius:4px;
+  border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:rgba(255,255,255,0.4);
+  transition:all var(--r);text-decoration:none;
+}
+.soc:hover{background:var(--rust);border-color:var(--rust);color:#fff;transform:translateY(-3px);}
+
+/* ========== REVEAL ========== */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity 0.72s cubic-bezier(0.4,0,0.2,1),
+              transform 0.72s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:0.08s;}
+.rd2{transition-delay:0.16s;}
+.rd3{transition-delay:0.24s;}
+.rd4{transition-delay:0.32s;}
+.rd5{transition-delay:0.4s;}
+
+/* ========== KEYFRAMES ========== */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(22px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-14px);}
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;min-height:auto;}
+  .hero-left{border-right:none;border-bottom:1px solid var(--border);padding:4rem 0 3rem;}
+  .hero-right{padding:3rem 0 4rem;}
+  .photo-card-tl,.photo-card-br{display:none;}
+  .projects-grid,.future-grid{grid-template-columns:1fr 1fr;}
+  .about-layout,.skills-layout,.contact-layout{grid-template-columns:1fr;gap:3rem;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .projects-grid,.future-grid{grid-template-columns:1fr;}
+  .f-row{grid-template-columns:1fr;}
+  .foot-top{flex-direction:column;text-align:center;gap:1.5rem;}
+  .foot-bottom{flex-direction:column;text-align:center;}
+  .hero-name{font-size:3.2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Neha Das</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#future">Future</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn">☀ Light</button>
+    <button class="hamburger" id="ham"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" class="ml">About</a>
+  <a href="#skills" class="ml">Skills</a>
+  <a href="#projects" class="ml">Projects</a>
+  <a href="#future" class="ml">Future</a>
+  <a href="#contact" class="ml">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <p class="hero-tag">Political Science · Creator · Explorer</p>
+      <h1 class="hero-name">
+        <span class="line1">Neha</span>
+        <span class="line2">Das.</span>
+      </h1>
+      <p class="hero-subtitle">
+        <span id="typed-text"></span><span id="typed-cursor"></span>
+      </p>
+      <div class="hero-meta">
+        <div class="meta-row">
+          <div class="dot"></div>
+          <span>Currently studying at <strong>Suryasen Mahavidyalaya</strong></span>
+        </div>
+        <div class="meta-row">
+          <div class="dot"></div>
+          <span>Pursuing <strong>Political Science Honours</strong></span>
+        </div>
+        <div class="meta-row">
+          <div class="dot"></div>
+          <span>Open to <strong>collaborations & opportunities</strong></span>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View My Work →</a>
+        <a href="#contact" class="btn btn-ghost">Let's Connect</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="photo-wrap">
+        <div class="photo-main">
+          <!-- PROFILE PHOTO -->
+          <img src="https://plain-apac-prod-public.komododecks.com/202605/17/qNqk4ta247NC3vEIZnd0/image.jpg" alt="Neha Das" />
+        </div>
+        <!-- Floating cards -->
+        <div class="photo-card photo-card-tl">
+          <div class="pc-num">Hons</div>
+          <div class="pc-lbl">Pol. Science<br>Student</div>
+        </div>
+        <div class="photo-card photo-card-br">
+          <div class="pc-icon">🎓</div>
+          <div class="pc-text">
+            <strong>Suryasen Mahavidyalaya</strong>
+            Kolkata, West Bengal
+          </div>
+        </div>
+        <div class="status-pill">
+          <div class="status-dot"></div>
+          Available for Opportunities
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="sec-eyebrow reveal">About Me</p>
+    <h2 class="sec-title reveal">Curious mind,<br><em>driven by purpose.</em></h2>
+    <div class="rule reveal"><div class="rule-line"></div><div class="rule-mark">✦</div><div class="rule-line"></div></div>
+    <div class="about-layout">
+      <div class="about-body reveal">
+        <p>Hi, I'm <strong>Neha Das</strong> — a passionate <em>Political Science Honours</em> student at <strong>Suryasen Mahavidyalaya</strong>, with a deep interest in governance, policy, and the power of communication in shaping society.</p>
+        <p>Beyond academics, I explore the intersection of creativity and the digital world — building projects, developing new skills, and connecting ideas across disciplines.</p>
+        <p>I believe in learning by doing. Whether it's political theory, digital tools, or creative work — I bring <strong>full curiosity and dedication</strong> to everything I pursue.</p>
+
+        <div class="education-block">
+          <div class="edu-item">
+            <div class="edu-year">2024 – Present</div>
+            <div class="edu-title">B.A. Political Science Honours</div>
+            <div class="edu-place">Suryasen Mahavidyalaya, West Bengal</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-year">2023</div>
+            <div class="edu-title">Higher Secondary (Class XII)</div>
+            <div class="edu-place">West Bengal Board</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-year">2021</div>
+            <div class="edu-title">Secondary (Class X)</div>
+            <div class="edu-place">West Bengal Board</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="traits">
+        <div class="trait reveal rd1">
+          <div class="trait-icon">🏛️</div>
+          <div class="trait-body">
+            <h4>Political Insight</h4>
+            <p>Deep understanding of governance, political theory, and socio-political dynamics through Honours-level study.</p>
+          </div>
+        </div>
+        <div class="trait reveal rd2">
+          <div class="trait-icon">✨</div>
+          <div class="trait-body">
+            <h4>Creative Thinking</h4>
+            <p>Approaching problems with fresh eyes and imaginative solutions, bridging theory with practical creativity.</p>
+          </div>
+        </div>
+        <div class="trait reveal rd3">
+          <div class="trait-icon">💬</div>
+          <div class="trait-body">
+            <h4>Communication</h4>
+            <p>Expressing complex ideas clearly and building genuine connections through thoughtful dialogue.</p>
+          </div>
+        </div>
+        <div class="trait reveal rd4">
+          <div class="trait-icon">📡</div>
+          <div class="trait-body">
+            <h4>Digital Explorer</h4>
+            <p>Constantly learning new digital tools and technologies, staying ahead of the evolving landscape.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="sec-eyebrow reveal">Skills</p>
+    <h2 class="sec-title reveal">What I bring<br><em>to the table.</em></h2>
+    <div class="rule reveal"><div class="rule-line"></div><div class="rule-mark">✦</div><div class="rule-line"></div></div>
+    <div class="skills-layout">
+      <div class="reveal">
+        <p class="skill-group-title">// Academic & Core</p>
+        <div class="skill-list">
+          <div class="skill-item" data-pct="92">
+            <div class="skill-header">
+              <span class="skill-name-txt">Political Science</span>
+              <span class="skill-pct">92%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill-item" data-pct="85">
+            <div class="skill-header">
+              <span class="skill-name-txt">Communication</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill-item" data-pct="80">
+            <div class="skill-header">
+              <span class="skill-name-txt">Academic Writing</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill-item" data-pct="78">
+            <div class="skill-header">
+              <span class="skill-name-txt">Research & Analysis</span>
+              <span class="skill-pct">78%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill-item" data-pct="75">
+            <div class="skill-header">
+              <span class="skill-name-txt">Public Speaking</span>
+              <span class="skill-pct">75%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal rd2">
+        <p class="skill-group-title">// Digital & Creative</p>
+        <div class="skill-list" style="margin-bottom:2rem;">
+          <div class="skill-item" data-pct="82">
+            <div class="skill-header">
+              <span class="skill-name-txt">Creativity & Design Sense</span>
+              <span class="skill-pct">82%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill-item" data-pct="70">
+            <div class="skill-header">
+              <span class="skill-name-txt">Digital Tools & Web</span>
+              <span class="skill-pct">70%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill-item" data-pct="76">
+            <div class="skill-header">
+              <span class="skill-name-txt">Content Creation</span>
+              <span class="skill-pct">76%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+        </div>
+        <p class="skill-group-title">// Soft Skills</p>
+        <div class="soft-skills">
+          <span class="soft-pill">Critical Thinking</span>
+          <span class="soft-pill">Teamwork</span>
+          <span class="soft-pill">Leadership</span>
+          <span class="soft-pill">Adaptability</span>
+          <span class="soft-pill">Time Management</span>
+          <span class="soft-pill">Problem Solving</span>
+          <span class="soft-pill">Empathy</span>
+          <span class="soft-pill">Initiative</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="sec-eyebrow reveal">Projects</p>
+    <h2 class="sec-title reveal">Things I've<br><em>built & explored.</em></h2>
+    <div class="rule reveal"><div class="rule-line"></div><div class="rule-mark">✦</div><div class="rule-line"></div></div>
+    <div class="projects-grid">
+
+      <div class="proj reveal rd1">
+        <div class="proj-thumb proj-thumb-1">
+          🏋️
+          <span class="proj-badge live">● Live</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">Project / 01</div>
+          <h3 class="proj-title">Fitness Tracker App</h3>
+          <p class="proj-desc">A modern fitness web application to help users track workouts, set personal goals, and maintain a healthy lifestyle. Clean UI with responsive layout, deployed on Vercel.</p>
+          <div class="proj-tags">
+            <span class="ptag">Web App</span>
+            <span class="ptag">Fitness</span>
+            <span class="ptag">Vercel</span>
+            <span class="ptag">Responsive</span>
+          </div>
+          <a href="https://fitness-app-ruddy-rho.vercel.app" target="_blank" rel="noopener" class="proj-link">
+            View Live App →
+          </a>
+        </div>
+      </div>
+
+      <div class="proj reveal rd2">
+        <div class="proj-thumb proj-thumb-2">
+          📰
+          <span class="proj-badge concept">Coming Soon</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">Project / 02</div>
+          <h3 class="proj-title">Political Digest Blog</h3>
+          <p class="proj-desc">A curated blog platform dedicated to political analysis, governance insights, and commentary on current affairs — blending academic rigour with accessible writing for today's readers.</p>
+          <div class="proj-tags">
+            <span class="ptag">Blog</span>
+            <span class="ptag">Political</span>
+            <span class="ptag">Content</span>
+            <span class="ptag">Writing</span>
+          </div>
+          <span class="proj-link" style="opacity:0.5;cursor:default;">In Progress →</span>
+        </div>
+      </div>
+
+      <div class="proj reveal rd3">
+        <div class="proj-thumb proj-thumb-3">
+          🌿
+          <span class="proj-badge concept">Coming Soon</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">Project / 03</div>
+          <h3 class="proj-title">Study & Productivity Hub</h3>
+          <p class="proj-desc">A personal productivity tool designed for students — with study planners, note organizers, goal trackers, and resource libraries tailored for college life and academic excellence.</p>
+          <div class="proj-tags">
+            <span class="ptag">Productivity</span>
+            <span class="ptag">Students</span>
+            <span class="ptag">Web App</span>
+            <span class="ptag">Tools</span>
+          </div>
+          <span class="proj-link" style="opacity:0.5;cursor:default;">In Progress →</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE PLANS -->
+<section id="future">
+  <div class="container">
+    <p class="sec-eyebrow reveal">Future Plans</p>
+    <h2 class="sec-title reveal">Where I'm<br><em>headed next.</em></h2>
+    <div class="rule reveal"><div class="rule-line"></div><div class="rule-mark">✦</div><div class="rule-line"></div></div>
+    <div class="future-grid">
+
+      <div class="future-card reveal rd1">
+        <div class="future-icon">⚖️</div>
+        <div class="future-yr">2026 – 2028</div>
+        <h3 class="future-title">Master's in Political Science</h3>
+        <p class="future-desc">Pursuing a postgraduate degree in Political Science or International Relations — deepening expertise in governance, policy analysis, and global affairs at a top university.</p>
+      </div>
+
+      <div class="future-card reveal rd2">
+        <div class="future-icon">🌐</div>
+        <div class="future-yr">2026 – Ongoing</div>
+        <h3 class="future-title">Digital Content & Advocacy</h3>
+        <p class="future-desc">Building a platform that merges political literacy with digital content — podcasts, articles, and social media campaigns to make governance accessible to young people.</p>
+      </div>
+
+      <div class="future-card reveal rd3">
+        <div class="future-icon">🏛️</div>
+        <div class="future-yr">2028 – Beyond</div>
+        <h3 class="future-title">Civil Services / Policy Work</h3>
+        <p class="future-desc">Aspiring to contribute to public policy and governance through civil services or non-governmental organisations, driving meaningful social change in India.</p>
+      </div>
+
+      <div class="future-card reveal rd1">
+        <div class="future-icon">✍️</div>
+        <div class="future-yr">2026 – Ongoing</div>
+        <h3 class="future-title">Research & Publication</h3>
+        <p class="future-desc">Writing and publishing academic papers, opinion pieces, and research on Indian politics, gender studies, and democratic institutions in peer-reviewed journals and magazines.</p>
+      </div>
+
+      <div class="future-card reveal rd2">
+        <div class="future-icon">🤝</div>
+        <div class="future-yr">2026 – Ongoing</div>
+        <h3 class="future-title">NGO & Community Work</h3>
+        <p class="future-desc">Actively volunteering with NGOs focused on education, women's empowerment, and civic engagement — translating academic knowledge into on-ground community impact.</p>
+      </div>
+
+      <div class="future-card reveal rd3">
+        <div class="future-icon">💻</div>
+        <div class="future-yr">2025 – 2026</div>
+        <h3 class="future-title">Digital Skills Expansion</h3>
+        <p class="future-desc">Learning data analysis, digital marketing, and web development to become a well-rounded professional who bridges the gap between political science and the tech world.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="sec-eyebrow reveal">Contact</p>
+    <h2 class="sec-title reveal">Let's get in<br><em>touch.</em></h2>
+    <div class="rule reveal"><div class="rule-line"></div><div class="rule-mark">✦</div><div class="rule-line"></div></div>
+    <div class="contact-layout">
+      <div class="contact-left reveal">
+        <p class="contact-intro">Whether it's a collaboration, an opportunity, or just a conversation about politics and ideas — I'd love to hear from you. Let's build something meaningful together.</p>
+        <div class="contact-items">
+          <div class="ci">
+            <div class="ci-icon">📞</div>
+            <div>
+              <div class="ci-lbl">Phone</div>
+              <div class="ci-val"><a href="tel:7477263225">+91 7477263225</a></div>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">🔗</div>
+            <div>
+              <div class="ci-lbl">Live Project</div>
+              <div class="ci-val"><a href="https://fitness-app-ruddy-rho.vercel.app" target="_blank" rel="noopener">fitness-app-ruddy-rho.vercel.app</a></div>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">🎓</div>
+            <div>
+              <div class="ci-lbl">Institution</div>
+              <div class="ci-val">Suryasen Mahavidyalaya</div>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">📍</div>
+            <div>
+              <div class="ci-lbl">Location</div>
+              <div class="ci-val">West Bengal, India</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-wrap reveal rd2">
+        <p class="form-title">Send a Message</p>
+        <div class="f-row">
+          <div class="fg">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Neha Das" autocomplete="off"/>
+          </div>
+          <div class="fg">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Neha@example.com" autocomplete="off"/>
+          </div>
+        </div>
+        <div class="fg fmb">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="Let's collaborate!" autocomplete="off"/>
+        </div>
+        <div class="fg fmb">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Hi Neha, I'd love to..."></textarea>
+        </div>
+        <button class="btn btn-primary f-submit" id="sendBtn" onclick="handleSend()">Send Message ✉</button>
+        <div class="f-msg" id="fMsg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-logo">Neha Das</div>
+      <ul class="foot-nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#future">Future</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <p class="foot-copy">© 2026 <span>Neha Das</span> —  Powerd By Neha</p>
+      <div class="socials">
+        <a href="https://fitness-app-ruddy-rho.vercel.app" target="_blank" rel="noopener" class="soc" title="Project">🔗</a>
+        <a href="tel:7477263225" class="soc" title="Phone">📞</a>
+        <a href="#hero" class="soc" title="Top">↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cur = document.getElementById('cur');
+const curRing = document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  curRing.style.left=rx+'px';curRing.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}animRing();
+
+// THEME
+const html=document.documentElement;
+const themeBtn=document.getElementById('themeBtn');
+const saved=localStorage.getItem('nd3-theme');
+if(saved){html.setAttribute('data-theme',saved);themeBtn.textContent=saved==='dark'?'☀ Light':'☾ Dark';}
+themeBtn.addEventListener('click',()=>{
+  const c=html.getAttribute('data-theme');
+  const n=c==='dark'?'light':'dark';
+  html.setAttribute('data-theme',n);
+  themeBtn.textContent=n==='dark'?'☀ Light':'☾ Dark';
+  localStorage.setItem('nd3-theme',n);
+});
+
+// NAVBAR SCROLL
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',scrollY>30);});
+
+// HAMBURGER
+const ham=document.getElementById('ham');
+const mn=document.getElementById('mobileNav');
+ham.addEventListener('click',()=>{ham.classList.toggle('open');mn.classList.toggle('open');});
+document.querySelectorAll('.ml').forEach(l=>l.addEventListener('click',()=>{ham.classList.remove('open');mn.classList.remove('open');}));
+
+// TYPING
+const phrases=['Political Science Student','Creative Thinker','Digital Explorer','Academic Writer','Future Policy Maker'];
+let pi=0,ci=0,del=false;
+const tt=document.getElementById('typed-text');
+function type(){
+  const p=phrases[pi];
+  if(!del){tt.textContent=p.slice(0,++ci);if(ci===p.length){del=true;setTimeout(type,2000);return;}}
+  else{tt.textContent=p.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length;}}
+  setTimeout(type,del?45:80);
+}
+setTimeout(type,1200);
+
+// REVEAL
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+// SKILL BARS
+const sObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const pct=e.target.dataset.pct;
+      const fill=e.target.querySelector('.skill-fill');
+      if(fill)fill.style.width=pct+'%';
+    }
+  });
+},{threshold:0.2});
+document.querySelectorAll('.skill-item').forEach(c=>sObs.observe(c));
+
+// FORM
+function handleSend(){
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const msg=document.getElementById('message').value.trim();
+  const btn=document.getElementById('sendBtn');
+  const fm=document.getElementById('fMsg');
+  if(!name||!email||!msg){
+    fm.textContent='⚠ Please fill in Name, Email, and Message.';
+    fm.style.cssText='display:block;background:rgba(192,68,42,0.1);color:#c0442a;border:1px solid rgba(192,68,42,0.2);border-radius:4px;padding:0.75rem 1rem;font-size:0.85rem;text-align:center;margin-top:0.75rem;';
+    return;
+  }
+  btn.textContent='Sending…';btn.disabled=true;
+  setTimeout(()=>{
+    fm.textContent='✓ Thank you! I\'ll get back to you soon.';
+    fm.style.cssText='display:block;background:rgba(60,140,80,0.1);color:#2e7d52;border:1px solid rgba(60,140,80,0.2);border-radius:4px;padding:0.75rem 1rem;font-size:0.85rem;text-align:center;margin-top:0.75rem;';
+    btn.textContent='Send Message ✉';btn.disabled=false;
+    ['name','email','subject','message'].forEach(id=>document.getElementById(id).value='');
+  },900);
+}
+</script>
+</body>
+</html>
+
